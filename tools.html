@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools - Dhruv Jain</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        
+        function printTable() {
+            let num = document.getElementById("tableNum").value;
+            let result = "";
+            if (num === "" || isNaN(num)) {
+                result = "Please enter a valid number.";
+            } else {
+                num = parseInt(num);
+                for (let i = 1; i <= 10; i++) {
+                    result += `${num} x ${i} = ${num * i}<br>`;
+                }
+            }
+            document.getElementById("tableResult").innerHTML = result;
+        }
+
+        function calculateInterest() {
+            let p = parseFloat(document.getElementById("principal").value) || 0;
+            let r = parseFloat(document.getElementById("rate").value) || 0;
+            let t = parseFloat(document.getElementById("time").value) || 0;
+
+            let si = (p * r * t) / 100;
+            let total = p + si;
+
+            document.getElementById("interestResult").innerHTML = 
+                `Simple Interest = ${si.toFixed(2)} <br> Total Amount = ${total.toFixed(2)}`;
+        }
+
+        window.onload = calculateInterest;
+    </script>
+</head>
+<body>
+    <nav>
+        <a href="index.html">⬅ Back to Home</a>
+    </nav>
+
+    <h1>Tools Page</h1>
+
+    <section>
+        <h2>Multiplication Table Generator</h2>
+        <form onsubmit="event.preventDefault(); printTable();">
+            <label>Enter a Number: </label>
+            <input type="number" id="tableNum" required>
+            <button type="submit">Print Table</button>
+        </form>
+        <p id="tableResult"></p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>Simple Interest Calculator</h2>
+        <form oninput="calculateInterest()">
+            <label>Principal: </label>
+            <input type="number" id="principal" value="0"><br><br>
+
+            <label>Rate (%): </label>
+            <input type="number" id="rate" value="0"><br><br>
+
+            <label>Time (years): </label>
+            <input type="number" id="time" value="0"><br><br>
+        </form>
+        <p id="interestResult"></p>
+    </section>
+
+    <footer>
+        <hr>
+        Developed by <strong>Dhruv Jain</strong>
+    </footer>
+</body>
+</html>
